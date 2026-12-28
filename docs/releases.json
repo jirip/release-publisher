@@ -1249,6 +1249,24 @@
     "slot-watch": {
       "releases": [
         {
+          "version": "0.3.16",
+          "date": "2026-12-28T05:06:22Z",
+          "source_repo": "jirip/slot-watch",
+          "source_tag": "v0.3.16",
+          "notes": "feat(therapy): any, first available\nfix(venues): praga umely court, olsanka labels\ndocs: refresh readme and venue contract\nci: pin flutter 3.44.0\nfeat: therapy category, petras\nfix: court order, permission prompt, notify order\nfix(checks): match slots across adjacent blocks\nfix(venues): repair tenis praga schedule fetch\nfix(venues): re-derive olsanka login id on 409",
+          "release_url": "https://github.com/jirip/release-publisher/releases/tag/slot-watch-v0.3.16",
+          "assets": [
+            {
+              "name": "slot-watch-0_3_16.aab",
+              "url": "https://github.com/jirip/release-publisher/releases/download/slot-watch-v0.3.16/slot-watch-0_3_16.aab"
+            },
+            {
+              "name": "slot-watch-0_3_16.apk",
+              "url": "https://github.com/jirip/release-publisher/releases/download/slot-watch-v0.3.16/slot-watch-0_3_16.apk"
+            }
+          ]
+        },
+        {
           "version": "0.3.15",
           "date": "2026-12-28T03:55:28Z",
           "source_repo": "jirip/slot-watch",
@@ -1407,24 +1425,6 @@
             {
               "name": "slot-watch-0_3_7.apk",
               "url": "https://github.com/jirip/release-publisher/releases/download/slot-watch-v0.3.7/slot-watch-0_3_7.apk"
-            }
-          ]
-        },
-        {
-          "version": "0.3.6",
-          "date": "2026-07-02T23:09:25Z",
-          "source_repo": "jirip/slot-watch",
-          "source_tag": "v0.3.6",
-          "notes": "release: 0.3.6 — grid badges tint with tab state\njirip_app 0.8.1 wraps tab badges in an IconTheme carrying the tab's\nstate colour, so _GridBadge now inherits it instead of hardcoding\nonSurfaceVariant — the badge follows the selected tab's primary tint.\nThe live eye badge keeps its explicit green.\nci: don't fail the release when the APK artifact upload hits quota\nThe shared, account-wide Actions artifact-storage quota filled up and the\n\"Upload APK artifact\" step errored, which aborted the job before Create\nRelease / Dispatch ran — so v0.3.5 built and tested green but never\npublished. That upload is only a convenience copy; the GitHub release\nattaches the APK/AAB independently. Mark it continue-on-error so a quota\nhit on the throwaway copy can't block the actual release.\nRe-triggers the v0.3.5 release (version already bumped in ba107eb).\nfix(erezervace): derive slot length from headers; Lužiny tennis all 6 courts\nTwo correctness fixes for the e-rezervace venues added in v0.3.4.\nSlot length: the parser hardcoded 30-minute columns (Skalka's grid), but\nSquash Holešovice and Tenis Lužiny use hourly (60-min) columns — so every\nslot there was mislabeled (wrong end times, bookings mapped to the wrong\nrows). Derive the column width from the spacing between the first two\nscheduleTimeHeader labels instead of hardcoding it; the grid is uniform.\nSkalka stays 30-min, Holešovice/Lužiny become 60-min. Verified against the\nlive grids and a screenshot.\nLužiny tennis: the indoor hall (Kurt 2/3/4) and outdoor courts (Kurt 1/5/6)\nare two separate services, and the model mapped one service per sport, so\noutdoor never showed. A sport can now span several services\n(Map<Sport, List<ErezervaceService>>), fetched on one JSF session and\nmerged; an optional courtSuffix is appended as \"court - suffix\" so the\ngrid's group band shows it. Tennis = indoor \"hala\" + outdoor \"venku\" → all\n6 courts, grouped — consistent with how table tennis already shows\nhala/pod schody. Skalka/Holešovice use single-element lists, no suffix.\nTests: fixture slot lengths corrected to 60-min (Holešovice, Lužiny);\nSkalka unchanged. 54 pass; analyze clean. Merged tennis labels verified\nlive (Kurt 2/3/4 - hala, Kurt 1/5/6 - venku).",
-          "release_url": "https://github.com/jirip/release-publisher/releases/tag/slot-watch-v0.3.6",
-          "assets": [
-            {
-              "name": "slot-watch-0_3_6.aab",
-              "url": "https://github.com/jirip/release-publisher/releases/download/slot-watch-v0.3.6/slot-watch-0_3_6.aab"
-            },
-            {
-              "name": "slot-watch-0_3_6.apk",
-              "url": "https://github.com/jirip/release-publisher/releases/download/slot-watch-v0.3.6/slot-watch-0_3_6.apk"
             }
           ]
         }
