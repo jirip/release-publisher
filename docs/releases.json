@@ -1249,6 +1249,24 @@
     "slot-watch": {
       "releases": [
         {
+          "version": "0.3.15",
+          "date": "2026-12-28T03:55:28Z",
+          "source_repo": "jirip/slot-watch",
+          "source_tag": "v0.3.15",
+          "notes": "ci: pin flutter 3.44.0\nfeat: therapy category, petras\nfix: court order, permission prompt, notify order\nfix(checks): match slots across adjacent blocks\nfix(venues): repair tenis praga schedule fetch\nfix(venues): re-derive olsanka login id on 409\nfeat(home): swipe toggle, pinned New button\nSwipe left toggles watching, past queries offer delete instead of\na dead switch, and the New button moves from a FAB to a fixed\ntop-aligned button so it stays visible while scrolling.",
+          "release_url": "https://github.com/jirip/release-publisher/releases/tag/slot-watch-v0.3.15",
+          "assets": [
+            {
+              "name": "slot-watch-0_3_15.aab",
+              "url": "https://github.com/jirip/release-publisher/releases/download/slot-watch-v0.3.15/slot-watch-0_3_15.aab"
+            },
+            {
+              "name": "slot-watch-0_3_15.apk",
+              "url": "https://github.com/jirip/release-publisher/releases/download/slot-watch-v0.3.15/slot-watch-0_3_15.apk"
+            }
+          ]
+        },
+        {
           "version": "0.3.13",
           "date": "2026-08-31T19:08:09Z",
           "source_repo": "jirip/slot-watch",
@@ -1407,24 +1425,6 @@
             {
               "name": "slot-watch-0_3_6.apk",
               "url": "https://github.com/jirip/release-publisher/releases/download/slot-watch-v0.3.6/slot-watch-0_3_6.apk"
-            }
-          ]
-        },
-        {
-          "version": "0.3.5",
-          "date": "2026-06-29T21:42:23Z",
-          "source_repo": "jirip/slot-watch",
-          "source_tag": "v0.3.5",
-          "notes": "ci: don't fail the release when the APK artifact upload hits quota\nThe shared, account-wide Actions artifact-storage quota filled up and the\n\"Upload APK artifact\" step errored, which aborted the job before Create\nRelease / Dispatch ran — so v0.3.5 built and tested green but never\npublished. That upload is only a convenience copy; the GitHub release\nattaches the APK/AAB independently. Mark it continue-on-error so a quota\nhit on the throwaway copy can't block the actual release.\nRe-triggers the v0.3.5 release (version already bumped in ba107eb).\nfix(erezervace): derive slot length from headers; Lužiny tennis all 6 courts\nTwo correctness fixes for the e-rezervace venues added in v0.3.4.\nSlot length: the parser hardcoded 30-minute columns (Skalka's grid), but\nSquash Holešovice and Tenis Lužiny use hourly (60-min) columns — so every\nslot there was mislabeled (wrong end times, bookings mapped to the wrong\nrows). Derive the column width from the spacing between the first two\nscheduleTimeHeader labels instead of hardcoding it; the grid is uniform.\nSkalka stays 30-min, Holešovice/Lužiny become 60-min. Verified against the\nlive grids and a screenshot.\nLužiny tennis: the indoor hall (Kurt 2/3/4) and outdoor courts (Kurt 1/5/6)\nare two separate services, and the model mapped one service per sport, so\noutdoor never showed. A sport can now span several services\n(Map<Sport, List<ErezervaceService>>), fetched on one JSF session and\nmerged; an optional courtSuffix is appended as \"court - suffix\" so the\ngrid's group band shows it. Tennis = indoor \"hala\" + outdoor \"venku\" → all\n6 courts, grouped — consistent with how table tennis already shows\nhala/pod schody. Skalka/Holešovice use single-element lists, no suffix.\nTests: fixture slot lengths corrected to 60-min (Holešovice, Lužiny);\nSkalka unchanged. 54 pass; analyze clean. Merged tennis labels verified\nlive (Kurt 2/3/4 - hala, Kurt 1/5/6 - venku).\nfeat: two venues, query-matching grid highlight, redesigned tab icons\nThree user-facing additions.\nVenues (both on the existing e-rezervace platform — config only, each\nverified against a live per-day POST + a fixture parser test):\n- Squash Holešovice (Praha 7) — adds Squash, a sport no other venue had.\n- Tenis Centrum Lužiny (Praha 13) — tennis (indoor hall), badminton and\n  table tennis; reached via the club's iframe at tenis-luziny.e-rezervace.cz.\nGrid highlight: opening a saved query's availability — from a notification\ntap, the in-app view button, or the new green eye — now amber-outlines the\nexact free cells (court + time) that fit the query's sport, duration and\nwindow. Recomputed from each day's freshly loaded schedule via the same\nmatcher the background checker uses (fittingSlots, now public), so the\nhighlight is identical to what would notify and persists across refreshes.\nDate-aware, so multi-day/Week ranges mark the correct day.\nTab icons: the bottom tabs get a \"find a slot in a timetable\" theme —\nSearch = magnifier+grid, Venues = pin+grid (a place's schedule),\nNotifications = bell with a green eye that appears only when a watched\nquery currently has a matching free slot (driven off lastSeenSlotKeys,\nshell rebuilt via a ListenableBuilder on the QueryStore). Needs the new\nAppShellTab.iconBadge from jirip_app 0.6.0 (pin bumped).\nTests: fittingSlots window math; the two venue fixtures. 54 pass; analyze\nclean.",
-          "release_url": "https://github.com/jirip/release-publisher/releases/tag/slot-watch-v0.3.5",
-          "assets": [
-            {
-              "name": "slot-watch-0_3_5.aab",
-              "url": "https://github.com/jirip/release-publisher/releases/download/slot-watch-v0.3.5/slot-watch-0_3_5.aab"
-            },
-            {
-              "name": "slot-watch-0_3_5.apk",
-              "url": "https://github.com/jirip/release-publisher/releases/download/slot-watch-v0.3.5/slot-watch-0_3_5.apk"
             }
           ]
         }
